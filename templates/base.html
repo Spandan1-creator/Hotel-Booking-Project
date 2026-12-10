@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}World Hotels{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            World Hotels
+        </div>
+
+       
+<div class="nav-links">
+
+    <a href="/">Home</a>
+    <a href="/hotels">Hotels</a>
+
+    {% if session.get('user_id') %}
+
+        <span>Welcome, {{ session.get('name') }}</span>
+
+        {% if session.get('role') == 'admin' %}
+            <a href="/admin">Dashboard</a>
+        {% endif %}
+
+        <a href="/logout">Logout</a>
+
+    {% else %}
+
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+
+    {% endif %}
+
+</div>
+x   
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 World Hotels. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

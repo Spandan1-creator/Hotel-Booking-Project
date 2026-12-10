@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ hotel.hotel_name }}{% endblock %}
+
+{% block content %}
+
+<section class="details">
+
+    <h1>{{ hotel.hotel_name }}</h1>
+
+    <h3>{{ hotel.city }}</h3>
+
+    <p>{{ hotel.address }}</p>
+
+    <p>{{ hotel.description }}</p>
+
+    <div class="price-box">
+
+        <h3>Room Prices</h3>
+
+        <p>
+            Peak Season:
+            £{{ hotel.standard_peak_price }}
+        </p>
+
+        <p>
+            Off-peak Season:
+            £{{ hotel.standard_offpeak_price }}
+        </p>
+
+    </div>
+
+    <a href="/hotels" class="btn">
+        Back to Hotels
+    </a>
+
+</section>
+
+{% endblock %}

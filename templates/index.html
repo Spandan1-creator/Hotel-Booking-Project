@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - World Hotels{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Discover Your Perfect Stay</h1>
+
+        <p>
+            Explore beautiful destinations and
+            find comfortable hotels across the UK.
+        </p>
+
+        <a href="/hotels" class="btn">
+            Explore Hotels
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+
+    <h2>Find Your Hotel</h2>
+
+    <form action="/hotels" method="GET">
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter destination"
+        >
+
+        <button type="submit">
+            Search Hotels
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- FEATURED HOTELS -->
+<section class="featured">
+
+    <h2>Popular Hotels</h2>
+
+    <div class="hotel-container">
+
+        {% for hotel in hotels %}
+
+        <div class="hotel-card">
+
+
+            <div class="hotel-info">
+
+                <h3>{{ hotel.hotel_name }}</h3>
+
+                <p>{{ hotel.city }}</p>
+
+                <p>{{ hotel.description }}</p>
+
+                <p class="price">
+                    From £{{ hotel.standard_offpeak_price }}
+                    per night
+                </p>
+
+                <a href="/hotels" class="btn">
+                    View Hotels
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

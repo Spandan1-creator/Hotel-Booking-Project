@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Our Hotels - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <h1>Explore Our Hotels</h1>
+
+    <p>Find your perfect destination.</p>
+
+</section>
+
+
+<section class="hotel-list">
+
+    {% for hotel in hotels %}
+
+    <div class="hotel-card">
+
+        <img
+        <div class="hotel-info">
+
+            <h2>{{ hotel.hotel_name }}</h2>
+
+            <p>{{ hotel.city }}</p>
+
+            <p>{{ hotel.description }}</p>
+
+            <p>
+                Peak Price:
+                £{{ hotel.standard_peak_price }}
+            </p>
+
+            <p>
+                Off-peak Price:
+                £{{ hotel.standard_offpeak_price }}
+            </p>
+
+            <a href="/hotel/{{ hotel.hotel_id }}"
+               class="btn">
+                View Details
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p>No hotels found.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

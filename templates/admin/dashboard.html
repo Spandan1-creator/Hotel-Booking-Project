@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="details">
+
+    <h1>Admin Dashboard</h1>
+
+    <h3>Welcome, {{ session.get('name') }}</h3>
+
+    <p>You are logged in as an administrator.</p>
+
+    <hr>
+
+    <h3>Hotel Management System</h3>
+
+    <p>Manage your hotel booking system from here.</p>
+
+    <ul>
+        <li>Manage Hotels</li>
+        <li>Manage Rooms</li>
+        <li>Manage Customers</li>
+        <li>Manage Bookings</li>
+        <li>View Reports</li>
+    </ul>
+
+</section>
+
+{% endblock %}

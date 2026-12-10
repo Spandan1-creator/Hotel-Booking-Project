@@ -1,0 +1,333 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    background-color: #142b45;
+    color: white;
+    padding: 20px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.nav-links a:hover {
+    color: #f0b35b;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 400px;
+
+    background: linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    );
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding: 50px 8%;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    background-color: #e9a84c;
+    color: #142b45;
+
+    padding: 12px 22px;
+
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #d89535;
+}
+
+
+/* SEARCH SECTION */
+
+.search-section {
+    background: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+.search-section h2 {
+    margin-bottom: 20px;
+}
+
+.search-section input {
+    padding: 13px;
+    width: 60%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.search-section button {
+    padding: 13px 20px;
+    background-color: #142b45;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* HOTEL CARDS */
+
+.featured,
+.hotel-list {
+    padding: 45px 8%;
+}
+
+.featured h2,
+.page-heading h1 {
+    margin-bottom: 25px;
+}
+
+.hotel-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.hotel-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.hotel-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.hotel-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.hotel-info {
+    padding: 20px;
+}
+
+.hotel-info h2,
+.hotel-info h3 {
+    margin-bottom: 12px;
+}
+
+.hotel-info p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.price {
+    font-weight: bold;
+    color: #142b45;
+}
+
+
+/* PAGE HEADING */
+
+.page-heading {
+    text-align: center;
+    padding: 45px 10px 10px;
+}
+
+
+/* HOTEL DETAILS */
+
+.details {
+    background: white;
+    margin: 50px auto;
+    padding: 35px;
+    max-width: 800px;
+    border-radius: 8px;
+}
+
+.details h1,
+.details h3,
+.details p {
+    margin-bottom: 18px;
+}
+
+.price-box {
+    background: #f5f7fa;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+
+/* FOOTER */
+
+footer {
+    background-color: #142b45;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        margin: 0;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .search-section input {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .hotel-container,
+    .hotel-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* LOGIN AND REGISTRATION */
+
+.auth-container {
+    background-color: white;
+
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 35px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.auth-container h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-container p {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-container label {
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.auth-container input {
+    padding: 12px;
+    margin-bottom: 18px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.auth-btn {
+    padding: 13px;
+
+    background-color: #142b45;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.auth-btn:hover {
+    background-color: #25496e;
+}
+
+.auth-container a {
+    color: #142b45;
+    font-weight: bold;
+}
+
+.error {
+    color: #d93025;
+    background-color: #fde8e7;
+
+    padding: 10px;
+    border-radius: 5px;
+}
