@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block title %}Booking Receipt{% endblock %}
+
+{% block content %}
+
+<section class="featured">
+
+    <h1>Booking Successful!</h1>
+
+    <h2>Your Booking Receipt</h2>
+
+    <hr>
+
+    <h3>Booking ID: {{ booking.booking_id }}</h3>
+
+    <p>Hotel: {{ booking.hotel_name }}</p>
+
+    <p>Check-in: {{ booking.check_in }}</p>
+
+    <p>Check-out: {{ booking.check_out }}</p>
+
+    <p>Guests: {{ booking.guests }}</p>
+
+    <p>Rooms: {{ booking.number_of_rooms }}</p>
+
+    <p>
+        Total Price:
+        £{{ "%.2f"|format(booking.total_price) }}
+    </p>
+
+    <p>Booking Status: {{ booking.booking_status }}</p>
+
+    <p>Payment Status: {{ booking.payment_status }}</p>
+
+    <hr>
+
+    <button onclick="window.print()">
+        Print Receipt
+    </button>
+
+    <a href="/my-bookings" class="btn">
+        My Bookings
+    </a>
+
+</section>
+
+{% endblock %}

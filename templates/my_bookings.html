@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+
+<section class="featured">
+
+    <h1>My Bookings</h1>
+
+    {% for booking in bookings %}
+
+    <div class="hotel-card">
+
+        <h2>{{ booking.hotel_name }}</h2>
+
+        <p>Booking ID: {{ booking.booking_id }}</p>
+
+        <p>Check-in: {{ booking.check_in }}</p>
+
+        <p>Check-out: {{ booking.check_out }}</p>
+
+        <p>Rooms: {{ booking.number_of_rooms }}</p>
+
+        <p>
+            Total:
+            £{{ "%.2f"|format(booking.total_price) }}
+        </p>
+
+        <p>Status: {{ booking.booking_status }}</p>
+
+        <a href="/receipt/{{ booking.booking_id }}">
+            View Receipt
+        </a>
+
+        {% if booking.booking_status != "Cancelled" %}
+
+        <form method="POST"
+              action="/cancel-booking/{{ booking.booking_id }}">
+
+            <button type="submit">
+                Cancel Booking
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <p>You have not made any bookings yet.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

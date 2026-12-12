@@ -26,17 +26,67 @@
 </section>
 
 
-<!-- SEARCH SECTION -->
+<!-- HOTEL SEARCH SECTION -->
+
 <section class="search-section">
 
     <h2>Find Your Hotel</h2>
 
-    <form action="/hotels" method="GET">
+    <form action="/search" method="POST">
+
+        <label>Destination</label>
 
         <input
             type="text"
             name="city"
-            placeholder="Enter destination"
+            placeholder="Enter city"
+            required
+        >
+
+        <label>Check-in Date</label>
+
+        <input
+            type="date"
+            name="checkin"
+            required
+        >
+
+        <label>Check-out Date</label>
+
+        <input
+            type="date"
+            name="checkout"
+            required
+        >
+
+        <label>Number of Rooms</label>
+
+        <input
+            type="number"
+            name="rooms"
+            min="1"
+            value="1"
+            required
+        >
+
+        <label>Room Type</label>
+
+        <select name="room_type" required>
+
+            <option value="Standard">Standard</option>
+            <option value="Double">Double</option>
+            <option value="Family">Family</option>
+
+        </select>
+
+        <label>Guests per Room</label>
+
+        <input
+            type="number"
+            name="guests"
+            min="1"
+            value="1"
+            required
         >
 
         <button type="submit">
@@ -46,6 +96,7 @@
     </form>
 
 </section>
+
 
 
 <!-- FEATURED HOTELS -->

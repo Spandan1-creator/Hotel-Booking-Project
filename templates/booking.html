@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}Confirm Booking{% endblock %}
+
+{% block content %}
+
+<section class="featured">
+
+    <h1>Confirm Your Booking</h1>
+
+    <h2>{{ hotel.hotel_name }}</h2>
+
+    <p>City: {{ hotel.city }}</p>
+
+    <p>Check-in: {{ checkin }}</p>
+
+    <p>Check-out: {{ checkout }}</p>
+
+    <p>Room Type: {{ room_type }}</p>
+
+    <p>Number of Rooms: {{ rooms }}</p>
+
+    <p>Guests: {{ guests }}</p>
+
+    <p>Total Price: £{{ "%.2f"|format(price) }}</p>
+
+    <hr>
+
+    <h3>Payment Simulation</h3>
+
+    <p>
+        This is a demonstration payment.
+        No real money will be charged.
+    </p>
+
+    <form method="POST">
+
+        <button type="submit">
+            Confirm Booking & Pay
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

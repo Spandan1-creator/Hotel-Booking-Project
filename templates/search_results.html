@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}Search Results - World Hotels{% endblock %}
+
+{% block content %}
+
+<section class="featured">
+
+    <h1>Hotel Search Results</h1>
+
+    <p>Destination: {{ city }}</p>
+
+    <p>Check-in: {{ checkin }}</p>
+
+    <p>Check-out: {{ checkout }}</p>
+
+    <p>Total Nights: {{ nights }}</p>
+
+    <p>Room Type: {{ room_type }}</p>
+
+    <p>Number of Rooms: {{ rooms }}</p>
+
+    <p>Guests per Room: {{ guests }}</p>
+
+    <p>Season: {{ season }}</p>
+
+    <p>Advance Booking Discount: {{ discount }}%</p>
+
+
+    <div class="hotel-list">
+
+        {% for hotel in hotels %}
+
+        <div class="hotel-card">
+
+            <div class="hotel-info">
+
+                <h2>{{ hotel.hotel_name }}</h2>
+
+                <p>{{ hotel.city }}</p>
+
+                <p>{{ hotel.description }}</p>
+
+                <p>Available room capacity:
+                    {{ hotel.total_rooms }}
+                </p>
+
+                <hr>
+
+                <h3>Price Details</h3>
+
+                <p>
+                    Room price per night:
+                    £{{ "%.2f"|format(hotel.room_price) }}
+                </p>
+
+                <p>
+                    Total before discount:
+                    £{{ "%.2f"|format(hotel.subtotal) }}
+                </p>
+
+                <p>
+                    Discount:
+                    £{{ "%.2f"|format(hotel.discount_amount) }}
+                </p>
+
+                <h3>
+                    Final Price:
+                    £{{ "%.2f"|format(hotel.final_price) }}
+                </h3>
+
+                <p>
+                    Price includes {{ nights }} nights
+                    and {{ rooms }} room(s).
+                </p>
+
+                
+<a href="{{ url_for(
+    'book_hotel',
+    hotel_id=hotel.hotel_id,
+    checkin=checkin,
+    checkout=checkout,
+    room_type=room_type,
+    rooms=rooms,
+    guests=guests,
+    price=hotel.final_price,
+    discount=discount
+) }}" class="btn">
+    Book Now
+</a>
+
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No matching hotels found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
